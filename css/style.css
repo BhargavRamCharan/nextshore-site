@@ -284,6 +284,15 @@ blockquote { font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.18; margin-bo
 .wordmark { font-family: var(--serif); font-weight: 300; font-style: italic; font-size: clamp(5rem, 19vw, 19rem); line-height: .8; text-align: center; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(232, 211, 160, .2); margin: 70px 0 -0.08em; letter-spacing: -.04em; user-select: none; }
 .footer-bottom { position: relative; border-top: 1px solid var(--rule-light); padding: 26px 0; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: .78rem; }
 
+.socials { display: flex; gap: 10px; margin-top: 8px; }
+.socials a { width: 40px; height: 40px; border: 1px solid var(--rule); border-radius: 50%; display: grid; place-items: center; color: var(--ink); transition: background .3s, color .3s, border-color .3s; }
+.socials a .ico { width: 19px; height: 19px; color: inherit; stroke-width: 1.5; }
+.socials a:hover { background: var(--ink); border-color: var(--ink); color: var(--champagne); }
+.contact-list li.social-row > .ico { display: none; }
+.contact-list li.social-row { padding-left: 46px; }
+.footer-grid > div > .socials-foot { margin: 4px 0 16px; }
+.footer-grid > div > .socials-foot a { display: grid; margin: 0; padding: 0; border-color: var(--rule-light); color: rgba(255, 255, 255, .8); }
+.footer-grid > div > .socials-foot a:hover { background: var(--gold); border-color: var(--gold); color: var(--midnight); padding: 0; }
 .foot-link { color: var(--champagne); border-bottom: 1px solid rgba(232, 211, 160, .4); }
 .foot-link:hover { color: #fff; }
 
