@@ -246,7 +246,7 @@ blockquote { font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.18; margin-bo
 .cta p:not(.kicker) { color: rgba(255, 255, 255, .76); font-size: 1.1rem; margin-bottom: 40px; }
 
 /* ---------- Contact ---------- */
-.contact { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(50px, 8vw, 110px); align-items: start; }
+.contact { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(50px, 8vw, 110px); align-items: stretch; }
 .contact h2 { margin-bottom: 20px; }
 .contact-list { margin-top: 44px; border-top: 1px solid var(--rule); }
 .contact-list li { display: flex; gap: 20px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--rule); }
@@ -260,6 +260,15 @@ blockquote { font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.18; margin-bo
 .paper { background: #fff; padding: clamp(30px, 4vw, 54px); border-radius: 3px; box-shadow: 0 50px 100px -50px rgba(11, 29, 58, .35), 0 0 0 1px var(--rule); position: relative; }
 .paper::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--gold), var(--champagne), var(--gold-deep)); }
 .paper h3 { font-size: 2rem; margin-bottom: 30px; }
+/* the form card fills the row height; the 'what happens next' note sits at the bottom */
+.paper { display: flex; flex-direction: column; }
+.paper textarea { min-height: 120px; }
+.after-send { margin-top: auto; padding-top: 28px; }
+.after-send > p { font-size: .66rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-deep); padding-top: 26px; border-top: 1px solid var(--rule); margin-bottom: 16px; }
+.after-send ol { display: grid; gap: 12px; counter-reset: n; }
+.after-send li { display: flex; gap: 14px; align-items: baseline; font-size: .93rem; color: var(--text); counter-increment: n; }
+.after-send li::before { content: "0" counter(n); font-family: var(--serif); font-style: italic; color: var(--gold-deep); flex: none; }
+.contact-list li:last-child { border-bottom: 0; padding-bottom: 0; }
 
 .dir { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-deep); }
 .dir .ico { width: 16px; height: 16px; color: inherit; transition: transform .3s var(--ease); }
