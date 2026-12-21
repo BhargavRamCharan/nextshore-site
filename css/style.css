@@ -23,7 +23,7 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 100px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 112px; -webkit-text-size-adjust: 100%; }
 body { font-family: var(--sans); color: var(--text); background: var(--ivory); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
@@ -63,13 +63,16 @@ p { color: var(--muted); }
 
 /* ---------- Header ---------- */
 .header { position: sticky; top: 0; z-index: 100; background: var(--ivory); border-bottom: 1px solid var(--rule); }
-.header-inner { display: flex; align-items: center; gap: 30px; height: 88px; }
+.header-inner { display: flex; align-items: center; gap: 30px; height: 100px; }
 .brand { display: flex; align-items: center; gap: 15px; }
-.brand-mark { width: 64px; height: 64px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 1px rgba(200, 160, 74, .6); flex: none; }
-.brand-mark img { width: 48px; height: 48px; object-fit: contain; }
+/* header: the emblem as originally drawn, no disc or ring */
+.brand-mark { display: grid; place-items: center; flex: none; }
+.brand-mark img { width: 84px; height: 84px; object-fit: contain; }
 .brand-text { display: flex; flex-direction: column; line-height: 1; }
-.brand-text strong { font-family: var(--serif); font-weight: 500; font-size: 2rem; letter-spacing: -.015em; color: var(--ink); white-space: nowrap; }
-.brand-text small { font-size: .68rem; letter-spacing: .32em; text-transform: uppercase; font-weight: 700; color: var(--gold-deep); margin-top: 7px; white-space: nowrap; }
+/* lettering follows the original logo: bold navy capitals, gold rules either side of the subtitle */
+.brand-text strong { font-family: "Montserrat", var(--sans); font-weight: 700; font-size: 1.720rem; letter-spacing: .045em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.brand-text small { display: flex; align-items: center; gap: 8px; font-family: "Montserrat", var(--sans); font-size: .62rem; letter-spacing: .17em; text-transform: uppercase; font-weight: 600; color: var(--ink); margin-top: 7px; white-space: nowrap; }
+.brand-text small::before, .brand-text small::after { content: ""; flex: 1; min-width: 10px; height: 1.5px; background: var(--gold); }
 .nav { display: flex; gap: 34px; margin-left: auto; }
 .nav a { font-size: .86rem; font-weight: 600; color: var(--text); position: relative; padding: 8px 0; white-space: nowrap; }
 .nav a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease); }
@@ -83,11 +86,13 @@ p { color: var(--muted); }
 .menu-toggle span:last-child { top: 26px; }
 .menu-open .menu-toggle span:first-child { top: 21px; transform: rotate(45deg); }
 .menu-open .menu-toggle span:last-child { top: 21px; transform: rotate(-45deg); }
+.footer .brand-mark { width: 84px; height: 84px; border-radius: 50%; background: #fff; }
+.footer .brand-mark img { width: 66px; height: 66px; }
 .footer .brand-text strong { color: #fff; }
-.footer .brand-text small { color: var(--champagne); }
+.footer .brand-text small { color: #fff; }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; min-height: calc(100vh - 89px); display: flex; flex-direction: column; justify-content: center; color: #fff; overflow: hidden; background: var(--midnight); padding: 90px 0 0; }
+.hero { position: relative; min-height: calc(100vh - 101px); display: flex; flex-direction: column; justify-content: center; color: #fff; overflow: hidden; background: var(--midnight); padding: 90px 0 0; }
 .hero-bg { position: absolute; inset: 0; background: url("../assets/photos/hero.jpg") center 60% / cover no-repeat, linear-gradient(120deg, var(--midnight), #17407c 70%, #2a6fb8); }
 .hero-veil { position: absolute; inset: 0; background:
   linear-gradient(100deg, rgba(7, 20, 40, .94) 0%, rgba(7, 20, 40, .78) 42%, rgba(11, 29, 58, .38) 100%),
@@ -339,7 +344,7 @@ blockquote { font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.18; margin-bo
 @media (max-width: 1100px) {
   .menu-toggle { display: block; }
   .header-cta { display: none; }
-  .nav { position: fixed; inset: 89px 0 0 0; background: var(--midnight); flex-direction: column; justify-content: center; align-items: center; gap: 26px; opacity: 0; visibility: hidden; transition: .4s var(--ease); z-index: -1; }
+  .nav { position: fixed; inset: 101px 0 0 0; background: var(--midnight); flex-direction: column; justify-content: center; align-items: center; gap: 26px; opacity: 0; visibility: hidden; transition: .4s var(--ease); z-index: -1; }
   .nav a { font-family: var(--serif); font-size: 2rem; font-weight: 400; color: #fff; }
   .nav .nav-mobile-cta { display: block; font: 700 .8rem var(--sans) !important; letter-spacing: .14em; text-transform: uppercase; color: var(--midnight) !important; background: var(--gold); padding: 16px 28px; margin-top: 16px; }
   .menu-open .nav { opacity: 1; visibility: visible; }
@@ -361,13 +366,14 @@ blockquote { font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.18; margin-bo
 @media (max-width: 600px) {
   .map { height: 320px; }
   .map-card { left: 14px; bottom: 14px; padding: 16px 18px; }
-  .header-inner { height: 76px; }
-  .nav { inset: 77px 0 0 0; }
-  .brand { gap: 12px; }
-  .brand-mark { width: 52px; height: 52px; }
-  .brand-mark img { width: 39px; height: 39px; }
-  .brand-text strong { font-size: 1.620rem; }
-  .brand-text small { font-size: .58rem; letter-spacing: .26em; }
+  .header-inner { height: 84px; }
+  .nav { inset: 85px 0 0 0; }
+  .brand { gap: 10px; }
+  .brand-mark img { width: 68px; height: 68px; }
+  .brand-text strong { font-size: 1.320rem; }
+  .brand-text small { font-size: .5rem; letter-spacing: .13em; gap: 6px; }
+  .footer .brand-mark { width: 72px; height: 72px; }
+  .footer .brand-mark img { width: 56px; height: 56px; }
   .services, .pillars, .two { grid-template-columns: 1fr; }
   .two { gap: 0; }
   .steps { grid-template-columns: 1fr; }
