@@ -137,7 +137,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); }
 .glass .form-msg.err { color: #FFB1A5; }
 
 /* ---------- Figures ---------- */
-.figures { border-bottom: 1px solid var(--rule); background: var(--ivory); }
+.figures { position: relative; border-bottom: 1px solid var(--rule); background: var(--ivory); }
 .figures-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
 .figure { padding: 54px 34px; border-left: 1px solid var(--rule); }
 .figure:last-child { border-right: 1px solid var(--rule); }
@@ -274,11 +274,13 @@ blockquote { font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.18; margin-bo
 .after-send li { display: flex; gap: 14px; align-items: baseline; font-size: .93rem; color: var(--text); counter-increment: n; }
 .after-send li::before { content: "0" counter(n); font-family: var(--serif); font-style: italic; color: var(--gold-deep); flex: none; }
 .contact-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.contact-list li.social-row { align-items: flex-start; }
 
 .dir { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-deep); }
 .dir .ico { width: 16px; height: 16px; color: inherit; transition: transform .3s var(--ease); }
 .dir:hover .ico { transform: translateX(4px); }
-.map { position: relative; margin-top: clamp(50px, 7vw, 90px); height: 380px; border-radius: 3px; overflow: hidden; background: var(--sand); box-shadow: 0 0 0 1px var(--rule), 0 40px 80px -50px rgba(11, 29, 58, .35); }
+.map-section { padding-top: 0; }
+.map { position: relative; height: 380px; border-radius: 3px; overflow: hidden; background: var(--sand); box-shadow: 0 0 0 1px var(--rule), 0 40px 80px -50px rgba(11, 29, 58, .35); }
 .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: saturate(.75) contrast(1.02); }
 .map-card { position: absolute; left: 24px; bottom: 24px; background: var(--ink); color: #fff; padding: 20px 24px; border-radius: 3px; border-top: 2px solid var(--gold); box-shadow: 0 20px 40px -18px rgba(7, 20, 40, .6); display: grid; gap: 4px; }
 .map-card small { font-size: .62rem; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--champagne); }
@@ -404,4 +406,109 @@ blockquote { font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.18; margin-bo
   .figure { padding: 30px 22px; }
   .wordmark { margin-bottom: 0; }
   .whatsapp { width: 50px; height: 50px; right: 18px; bottom: 18px; }
+}
+
+/* =========================================================
+   One screen per section (desktop)
+   With the sticky bar, each section is sized to fit the space
+   under it, so nothing needs scrolling within a section.
+   ========================================================= */
+@media (min-width: 1101px) and (min-height: 600px) {
+  :root { --bar: 101px; --fit: calc(100vh - var(--bar)); }
+  html { scroll-padding-top: var(--bar); scroll-snap-type: y proximity; }
+  .hero, .section, .cta, .footer { scroll-snap-align: start; }
+  .section, .cta { min-height: var(--fit); padding: 36px 0; display: flex; flex-direction: column; justify-content: center; }
+  .section > .wrap { width: min(1240px, 90%); }
+  h2 { font-size: clamp(1.8rem, 2.9vw, 2.7rem); }
+  .kicker { margin-bottom: 14px; }
+  .head { margin-bottom: 28px; }
+
+  /* first screen: banner + figures strip */
+  .hero { height: var(--fit); min-height: 0; padding-top: 0; justify-content: flex-start; }
+  .hero-inner { flex: 1; align-content: center; padding: 30px 0; }
+  .hero h1 { font-size: clamp(2.6rem, 4.5vw, 4.2rem); margin-bottom: 18px; }
+  .lead { margin-bottom: 26px; font-size: 1.08rem; }
+  .hero-actions { margin-bottom: 26px; }
+  .glass { padding: 26px 30px 24px; }
+  .glass h3 { font-size: 1.6rem; }
+  .glass-sub { margin-bottom: 14px; }
+  .glass label { margin-bottom: 11px; }
+  .figure { padding: 18px 28px; display: flex; align-items: center; gap: 16px; }
+  .figure strong { font-size: 2.5rem; margin: 0; flex: none; }
+  .figure p { font-size: .84rem; max-width: 170px; line-height: 1.4; }
+
+  /* about */
+  .about { gap: 70px; }
+  .about-media { padding: 0 12% 8% 0; }
+  .photo-a { aspect-ratio: auto; height: min(calc(var(--fit) - 150px), 500px); }
+  .photo-b { width: 44%; }
+  .seal { width: 118px; height: 118px; top: -30px; }
+  .seal img { width: 60px; }
+  .about-copy h2 { margin-bottom: 16px; }
+  .about-copy > p { font-size: .96rem; margin-bottom: 10px; }
+  .pillars { margin-top: 20px; padding-top: 20px; gap: 16px 30px; }
+  .pillar .ico { width: 28px; height: 28px; }
+  .pillar p { font-size: .85rem; line-height: 1.5; }
+
+  /* services */
+  .service { padding: 22px 28px 20px; }
+  .service .no { position: absolute; top: 22px; right: 28px; margin: 0; }
+  .service > .ico { width: 34px; height: 34px; margin-bottom: 12px; }
+  .service h3 { font-size: 1.25rem; margin-bottom: 8px; }
+  .service p { font-size: .86rem; line-height: 1.55; margin-bottom: 12px; }
+
+  /* destinations: two rows sized from the screen height */
+  .dest { aspect-ratio: auto; height: max(160px, calc((var(--fit) - 230px) / 2)); }
+  .dest h3 { font-size: 1.3rem; }
+  .dest-body { padding: 18px; }
+  .dest-body::before { margin-bottom: 10px; }
+  .flag { width: 34px; height: 34px; top: 14px; left: 14px; }
+
+  /* process */
+  .globe { width: 480px; height: 480px; right: -110px; top: -90px; }
+  .steps li { padding-top: 26px; }
+  .step-no { font-size: 2.6rem; margin-bottom: 14px; }
+  .steps h4 { font-size: 1.2rem; }
+  .tests { margin-top: 40px; padding-top: 24px; }
+
+  /* promise */
+  .promise { align-items: center; }
+  blockquote { font-size: clamp(1.6rem, 2.5vw, 2.3rem); margin-bottom: 30px; }
+  .promise-list li { padding: 18px 0; }
+  .promise-list h4 { font-size: 1.22rem; }
+
+  /* faq */
+  .faq-wrap { align-items: center; }
+  .faq summary { padding: 15px 0; font-size: 1.14rem; }
+  .faq summary i { width: 30px; height: 30px; }
+  .faq details p { padding-bottom: 16px; font-size: .94rem; }
+
+  /* contact: details in two columns, compact form */
+  .contact h2 { margin-bottom: 12px; }
+  .contact > div:first-child { display: flex; flex-direction: column; }
+  .contact-list { margin-top: 20px; flex: 1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px; align-content: space-between; }
+  .contact-list li { padding: 13px 0; }
+  .contact-list li.wide { grid-column: 1 / -1; }
+  .contact-list li:nth-last-child(2) { border-bottom: 0; }
+  .contact-list p { font-size: .95rem; }
+  .contact-list .brand-ico { width: 38px; height: 38px; }
+  .contact-list .socials { gap: 18px; margin-top: 8px; }
+  .contact-list li.social-row { padding-left: 46px; }
+  .paper { padding: 26px 36px 24px; }
+  .paper h3 { font-size: 1.6rem; margin-bottom: 14px; }
+  .paper label { margin-bottom: 11px; }
+  .paper input, .paper select, .paper textarea { padding: 6px 0 8px; }
+  .paper textarea { min-height: 60px; }
+  .after-send { padding-top: 12px; }
+  .after-send > p { padding-top: 14px; margin-bottom: 8px; }
+  .after-send ol { gap: 5px; }
+  .after-send li { font-size: .86rem; }
+
+  /* map fills its own screen */
+  .map-section { padding-top: 36px; }
+  .map-section .map { height: calc(var(--fit) - 72px); }
+
+  /* footer */
+  .footer { padding-top: 54px; }
+  .wordmark { font-size: clamp(4rem, 12vw, 11rem); margin-top: 34px; }
 }

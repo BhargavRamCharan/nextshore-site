@@ -104,4 +104,37 @@ document.querySelectorAll('#heroForm, #contactForm').forEach(form => form.addEve
   e.target.removeAttribute('aria-invalid');
 }));
 
+// ----- One screen per section (desktop): if a section is still taller than the space under the bar
+// (short laptop screens), shrink its content slightly so it fits without scrolling -----
+const fitMode = matchMedia('(min-width: 1101px) and (min-height: 600px)');
+function fitSections() {
+  const wraps = document.querySelectorAll('.section > .wrap');
+  const heroInner = document.querySelector('.hero-inner');
+  const heroFigures = document.querySelector('.hero .figures');
+  const footer = document.querySelector('.footer');
+  [...wraps, heroInner, footer].forEach(el => { el.style.zoom = ''; });
+  if (!fitMode.matches) return;
+  const avail = innerHeight - document.getElementById('header').offsetHeight;
+
+  // first screen: banner content must leave room for the figures strip
+  const hcs = getComputedStyle(heroInner);
+  const heroNatural = Math.max(...[...heroInner.children].map(c => c.offsetHeight)) + parseFloat(hcs.paddingTop) + parseFloat(hcs.paddingBottom);
+  const heroRoom = avail - heroFigures.offsetHeight;
+  if (heroNatural > heroRoom) heroInner.style.zoom = Math.max(0.7, heroRoom / heroNatural).toFixed(3);
+
+  // footer: never taller than one screen
+  if (footer.offsetHeight > avail) footer.style.zoom = Math.max(0.7, avail / footer.offsetHeight).toFixed(3);
+
+  wraps.forEach(w => {
+    const cs = getComputedStyle(w.parentElement);
+    const room = avail - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const z = room / w.offsetHeight;
+    if (z < 1) w.style.zoom = Math.max(0.7, z).toFixed(3);
+  });
+}
+addEventListener('load', fitSections);
+addEventListener('resize', fitSections);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSections);
+fitSections();
+
 document.getElementById('year').textContent = new Date().getFullYear();
