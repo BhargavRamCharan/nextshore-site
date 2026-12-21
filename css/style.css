@@ -3,7 +3,7 @@
    Palette:  Midnight #071428 · Ink #0B1D3A · Ocean #1E5AA8
              Gold #C8A04A · Champagne #E8D3A0
              Ivory #FBF8F2 · Sand #F3EDE1
-   Type:     Fraunces (display) · Manrope (text)
+   Type:     Playfair Display (display) · Manrope (text)
    ========================================================= */
 :root {
   --midnight: #071428;
@@ -18,7 +18,7 @@
   --muted: #667085;
   --rule: rgba(11, 29, 58, .12);
   --rule-light: rgba(255, 255, 255, .14);
-  --serif: "Fraunces", "Cormorant Garamond", Georgia, serif;
+  --serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
   --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
