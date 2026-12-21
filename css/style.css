@@ -415,8 +415,7 @@ blockquote { font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.18; margin-bo
    ========================================================= */
 @media (min-width: 1101px) and (min-height: 600px) {
   :root { --bar: 101px; --fit: calc(100vh - var(--bar)); }
-  html { scroll-padding-top: var(--bar); scroll-snap-type: y proximity; }
-  .hero, .section, .cta, .footer { scroll-snap-align: start; }
+  html { scroll-padding-top: var(--bar); }
   .section, .cta { min-height: var(--fit); padding: 36px 0; display: flex; flex-direction: column; justify-content: center; }
   .section > .wrap { width: min(1240px, 90%); }
   h2 { font-size: clamp(1.8rem, 2.9vw, 2.7rem); }
