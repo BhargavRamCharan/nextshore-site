@@ -216,7 +216,8 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); }
 .tests { margin-top: 84px; padding-top: 34px; border-top: 1px solid var(--rule-light); display: flex; align-items: center; gap: 36px; flex-wrap: wrap; }
 .tests > p { font-size: .72rem; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--champagne); }
 .tests ul { display: flex; flex-wrap: wrap; gap: 10px; }
-.tests li { padding: 9px 20px; border: 1px solid var(--rule-light); border-radius: 99px; font-size: .84rem; font-weight: 600; color: rgba(255, 255, 255, .86); transition: .3s; }
+.tests li { padding: 0; border: 1px solid var(--rule-light); border-radius: 99px; font-size: .84rem; font-weight: 600; color: rgba(255, 255, 255, .86); transition: .3s; }
+.tests li a { display: block; padding: 9px 20px; color: inherit; border-radius: 99px; }
 .tests li:hover { border-color: var(--gold); color: var(--champagne); }
 
 /* ---------- Promise ---------- */
